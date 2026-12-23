@@ -1,6 +1,5 @@
 import platform
 import matplotlib.pyplot as plt
-import koreanize_matplotlib
 import streamlit as st
 
 # 페이지 기본 설정
@@ -12,9 +11,11 @@ plt.rcParams["axes.unicode_minus"] = False
 
 system_name = platform.system()
 if system_name == "Darwin":
-    plt.rc("font", family = "AppleGothic")
+    plt.rc("font", family="AppleGothic")
 elif system_name == "Windows":
-    plt.rc("font", family = "Malgun Gothic")
+    plt.rc("font", family="Malgun Gothic")
+else:
+    plt.rc("font", family="NanumGothic")
 
 drug_db = {
     "타이레놀": {"성분": "아세트아미노펜", "1정 함량": 500, "반감기": 2.0, "단위": "알"},
